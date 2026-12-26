@@ -1,68 +1,79 @@
-# Sandra's Repo Fleet
+# Sandra's Rust Craft Apps
 
-> Human-architected, AI-implemented: I design, agents code. [What that means](docs/AGENTIC_AI.md)
+**Desktop apps in pure Rust: a synthesizer, a pipe organ, DJ decks, an animation studio, maps, remote desktop and more.** Free, open source, and yours to run on your own PC without an account.
 
-**Fleet-wide questions, AI trajectory takes, roadmap ideas?** [Discussions](https://github.com/sandraschi/sandraschi/discussions) — not tied to one repo's tools, that's what this one is for.
+I am Sandra, a retired software engineer in Vienna. I design these apps and decide what is good enough; AI agents write the code. [What that means](docs/AGENTIC_AI.md)
 
-Retired software engineer, 9th District Vienna. I wrap everyday tools in a five-layer fleet pattern, then snap repos together into pipelines. 190+ small repos, one cohesive architecture.
-
-Start here: **[Why so many repos?](WHY_FLEET.md)** — plain-language value prop, 3 minutes.
-
-```mermaid
-flowchart LR
-  W[Wrapee<br/>tool or device]
-  M[MCP server<br/>agents]
-  B[Webapp<br/>human dashboard]
-  D[Winapp<br/>Tauri NSIS .exe]
-  A[AI chat and workflows<br/>skills plus agentic jobs]
-  W --> M
-  M --> B
-  M --> D
-  B --> A
-```
-
-Each repo ships four layers wired to one **wrapee**: an **MCP server** for Claude or Cursor, **webapp** and **winapp** for humans, and **AI specialist chat and workflows** in the web stack. The wrapee itself isn't shipped — you already have it, or the repo helps you find, install, and wire it in (from Inkscape and Lean to robot cars and audio gear).
-
----
-
-## What We Currently Do: Active Priorities
-
-| Priority / Sphere | Focus & Architecture | Detail Sub-Readmes |
-|---|---|---|
-| **1. Pure-Rust ArtCraft Apps** | Standalone pure-Rust `egui 0.37` desktop + CLI + MCP apps built on the 3-tier ArtCraft containment harness (`L1 core` -> `L2 CLI + MCP` -> `L3 in-process egui`). Flagships include `gamecraft`, `giscraft`, `splatcraft`, `homecraft`, `lookcraft`, `patterncraft`, `codercraft`, `databasecraft`, `writercraft`, `devcraft`, `shopcraft` (8-mode commerce desk), `aicraft`, and the `craft-biz` back-office suite. | **[Back-Office Showcase](https://goliath.tailfab45.ts.net:8443/)**<br/>**[Craft Fleet](https://goliath.tailfab45.ts.net:8443/diy.html)**<br/>**[craft-showcase repo](https://github.com/sandraschi/craft-showcase)**<br/>**[Craft Launcher](https://github.com/sandraschi/craft-launcher)** |
-| **2. ArtCraft 3-Tier Scaffolding & Fleet Consolidation** | Strict zero-panic (`deny(unwrap_used)`) workspaces, single-trunk repos, automated CI gates, and ongoing consolidation into deeper, fewer, well-tested Rust suites (`shopcraft`, `aicraft`). | **[Dev Stack Architecture](DEV_STACK.md)**<br/>**[Standards Fleet](STANDARDS_FLEET.md)**<br/>**[Rustification SOP](RUSTIFICATION.md)** |
-| **3. Local LLM Sovereign Inference** | 100% local reasoning on Goliath (RTX 4090) with local GGUF/Ollama models, prompt truncation proxy, aggressive KV caching, and $0/EUR token targets. Cloud models are fallback only for large-context sweeps. | **[Local LLM Stack](LOCAL_LLM_STACK.md)**<br/>**[Coming Next & Hardware](COMING_NEXT.md)**<br/>**[Workshop (Goliath)](WORKSHOP.md)** |
-| **4. Stigmergic Swarm & Agentic Workflows** | Autonomous multi-agent coordination via shared environment traces and declarative invariant reconciliation, with ephemeral workers in WSL2 micro-sandboxes. | **[Stigmergic Swarm & WSL2 Sandboxing](docs/STIGMERGIC_SWARM.md)**<br/>**[Fritz Universal Agent](FRITZ.md)** |
-| **5. Meshed MCP Fleet (Python & r11n)** | 190+ repos wrapping tools across robotics, CAD/3D, audio/video, Calibre, and transit into a 5-layer standard, progressively rustified (`r11n`) into pure-Rust workspaces. | **[Why So Many Repos?](WHY_FLEET.md)**<br/>**[Full MCP Catalog](MCP_CATALOG.md)**<br/>**[Fleet Crossconnects](FLEET_CROSSCONNECTS.md)** |
-| **6. AI-Reversing & Hardware Revival** | Static binary analysis, Ghidra decompilation over MCP (via ReVa), Directmedia format reversing, and automated unpacking to revive legacy hardware and retro systems (`reversing-mcp` / `revops`). | **[Reversing MCP](https://github.com/sandraschi/reversing-mcp)**<br/>**[Sneaky Feats](SNEAKY_FEATS.md)** |
-
----
-
-## The idea in 30 seconds
-
-- **One wrapee per repo, five layers.** Each repo wraps one app or device you already use (Blender, QCAD, Plex, a Yahboom robot car, Vienna transit): MCP tools for agents, a dark web dashboard, a Tauri Windows app (NSIS .exe), plus in-app AI chat fed by domain skills and agentic workflows.
-- **Human faces are not decoration.** Agents act, humans approve. Watch telemetry, sign off on posts and destructive ops, hit the big red stop button.
-- **Every repo has intrinsic AI.** A chat page that ingests bespoke domain skills (ask yahboom-mcp about robot types in plain words) plus agentic workflows that run multi-step jobs locally. Details: **[Why the fleet looks like this](WHY_FLEET.md)**.
-- **They snap together, optionally.** Any repo runs alone. When two repos know each other they offer a 1-hop link (CAD file to 3D print to robot mount to VR twin to spoken "done"). No forced installs, friendly error if the peer is missing.
-
-Details: **[Why the fleet looks like this](WHY_FLEET.md)** — why one repo per tool, why a webapp each, what crossconnects do, and an honest note on stars.
-
----
-
-## Where to go next
-
-| If you want... | Go to |
+| [SynthCraft](https://github.com/sandraschi/synthcraft) | [OrganCraft](https://github.com/sandraschi/organcraft) |
 |---|---|
-| Design things, move robots, meet in VR (the interlock chain) | **[Make / Move / Meet](FLEET_MAKE_MOVE_MEET.md)** — Blender, QCAD, FreeCAD, Resonite VR, Yahboom, Dreame, Nori, Unitree |
-| Sound, video, DJ sets, knowledge, everyday Vienna life | **[Play / Know / Home](FLEET_PLAY_KNOW_HOME.md)** — Mixxx, stems, Resolume, memory, Calibre, arXiv, Plex, transit |
-| Every server in one registry | **[Full MCP Catalog](MCP_CATALOG.md)** — 126+ repos by category |
-| How repos link (clickable graph + rules) | **[Fleet Crossconnects](FLEET_CROSSCONNECTS.md)** — pipelines, 1-hop contract, soft degradation |
-| Two deep dives, kept separate on purpose | **[Fleet Highlights](HIGHLIGHTS.md)** (mobile-DJ video fork, Lean proof loop) — **[Coming Next](COMING_NEXT.md)** (local sovereign agent, 0 EUR per token) |
-| The machine and the hardware behind it | **[Workshop](WORKSHOP.md)** — Goliath, RTX 4090, Boomy, Bumi |
-| Who runs this (workshop photo, Benny, follows, thanks) | **[About Sandra](ABOUT.md)** — the personal tail, kept off this page on purpose |
-| How it is built (developers: tools, tests, standards, CI) | **[Dev Stack](DEV_STACK.md)** — very technical, everyone else stop here |
-| Why the fleet is being rewritten in Rust (r11n) | **[r11n](RUSTIFICATION.md)** — the why, the SOP, the first six converts |
-| Stigmergic swarm & WSL2 micro-sandboxes | **[Stigmergic Swarm](docs/STIGMERGIC_SWARM.md)** — autonomous repo repair without VM bloat |
-| The rogues' gallery (Alexa air-gap, listening ops, live demos) | **[Sneaky Feats](SNEAKY_FEATS.md)** — mischief with guardrails |
-| So you want to be a v̶i̶b̶e̶c̶o̶d̶e̶r̶ "agentic architect" | **[Vibecoding Notes](VIBECODING_NOTES.md)** — subscription round-robin, DeepSeek peak-hour gotchas |
-| The wins that actually cleared a real bar | **[Our (Nontrivial) Successes](SUCCESSES.md)** — external validation, hard problems solved, real thresholds crossed |
+| [![SynthCraft: modular rack with patch cables](https://raw.githubusercontent.com/sandraschi/synthcraft/HEAD/docs/screenshots/01_eurorack_studio.png)](https://github.com/sandraschi/synthcraft) | [![OrganCraft: organ console with stops, keyboard and pedalboard](https://raw.githubusercontent.com/sandraschi/organcraft/HEAD/docs/screenshots/console.png)](https://github.com/sandraschi/organcraft) |
+| Synthesizer and modular rack, also as a CLAP plugin | Virtual pipe organ that plays GrandOrgue sample sets |
+| **[CelCraft](https://github.com/sandraschi/celcraft)** | **[GISCraft](https://github.com/sandraschi/giscraft)** |
+| [![CelCraft: a cartoon cat in a neon alley on the animation stage](https://raw.githubusercontent.com/sandraschi/celcraft/HEAD/docs/images/workstation-dark-alley-cat.png)](https://github.com/sandraschi/celcraft) | [![GISCraft: a night map of Vienna with a cafe layer](https://raw.githubusercontent.com/sandraschi/giscraft/HEAD/docs/screenshots/02_vienna_map_preview.png)](https://github.com/sandraschi/giscraft) |
+| 2D animation for hand-drawn cartoons and anime | Map workbench on OpenStreetMap, with offline routing |
+
+## Pick an app
+
+**Music and sound**
+
+- [synthcraft](https://github.com/sandraschi/synthcraft) - synthesizer, modular rack, sequencer, drum machine
+- [organcraft](https://github.com/sandraschi/organcraft) - virtual pipe organ for MIDI keyboards
+- [djcraft](https://github.com/sandraschi/djcraft) - 4-deck DJ software with stem separation
+- [speechcraft](https://github.com/sandraschi/speechcraft) - offline speech to text, wake word, spoken output
+- [sdrcraft](https://github.com/sandraschi/sdrcraft) - radio receiver for RTL-SDR and SDRplay
+
+**Pictures and worlds**
+
+- [celcraft](https://github.com/sandraschi/celcraft) - 2D animation, ink and paint
+- [splatcraft](https://github.com/sandraschi/splatcraft) - Gaussian splat viewer and editor
+- [shadercraft](https://github.com/sandraschi/shadercraft) - procedural textures for games
+- [gamecraft](https://github.com/sandraschi/gamecraft) - from a sentence to a playable Godot project
+- [giscraft](https://github.com/sandraschi/giscraft) - maps, places, routes and layers
+
+**Workshop and robots**
+
+- [boardcraft](https://github.com/sandraschi/boardcraft) - check a KiCad board before you order it
+- [makercraft](https://github.com/sandraschi/makercraft) - G-code preview and safety check, laser layout
+- [robotcraft](https://github.com/sandraschi/robotcraft) - robot models, kinematics, LiDAR
+
+**Your PC and your data**
+
+- [tethercraft](https://github.com/sandraschi/tethercraft) - encrypted remote desktop without a cloud account
+- [lifeboatcraft](https://github.com/sandraschi/lifeboatcraft) - disk images and restore for Windows (alpha)
+- [magpiecraft](https://github.com/sandraschi/magpiecraft) - one catalogue for comics, films, music and books
+- [wikicraft](https://github.com/sandraschi/wikicraft) - offline Markdown wiki with GitHub Wiki sync
+- [devcraft](https://github.com/sandraschi/devcraft) - one dashboard for all your local git repos
+
+**Small business**
+
+- [smbcraft](https://github.com/sandraschi/smbcraft) - invoicing, bookkeeping, expenses, stock and helpdesk in one app, with Austrian tax rules
+- Or take the parts on their own: [billcraft](https://github.com/sandraschi/billcraft), [buchcraft](https://github.com/sandraschi/buchcraft), [spendcraft](https://github.com/sandraschi/spendcraft), [stockcraft](https://github.com/sandraschi/stockcraft), [taskcraft](https://github.com/sandraschi/taskcraft)
+
+There are about 75 craft repos: [see them all](https://github.com/sandraschi?tab=repositories&q=craft&type=source).
+
+## What to expect
+
+- **Young software.** Most of these apps are weeks old. Each README says what works and what does not yet.
+- **Windows first.** Most apps have an installer that needs no admin rights. A few also have Linux and Mac builds. The files are not signed, so Windows may show a warning.
+- **One engine, three ways in.** Most apps come as a window for you, a command line for scripts, and an MCP server, so an AI assistant can use the same functions you do.
+- **Rust and egui.** The apps follow the pattern of Storytold's open-source [ArtCraft](https://github.com/storytold/artcraft) apps. They are not Storytold products.
+
+## Oldies but goldies: the MCP servers
+
+Before the Rust apps I built nearly 190 MCP servers in Python, which let AI assistants work with programs you already have. They are still here and still free, but **they are not our current work**. New work goes into the craft apps.
+
+The favourites:
+
+- [inkscape-mcp](https://github.com/sandraschi/inkscape-mcp) - vector graphics
+- [blender-mcp](https://github.com/sandraschi/blender-mcp) - 3D
+- [windows-computer-use-mcp](https://github.com/sandraschi/windows-computer-use-mcp) - Windows automation
+- [calibremcp](https://github.com/sandraschi/calibremcp) - ebook libraries
+- [freecad-mcp](https://github.com/sandraschi/freecad-mcp) - CAD
+
+Some have a Rust successor: grandorgue-mcp became [organcraft](https://github.com/sandraschi/organcraft), sdr-mcp became [sdrcraft](https://github.com/sandraschi/sdrcraft), and worldlabs-mcp is moving into [splatcraft](https://github.com/sandraschi/splatcraft).
+
+More: [the MCP fleet](MCP_FLEET.md), [the full catalog](MCP_CATALOG.md), [why so many repos](WHY_FLEET.md), [why the move to Rust](RUSTIFICATION.md)
+
+## Say hello
+
+Questions, bug reports and ideas are welcome in [Discussions](https://github.com/sandraschi/sandraschi/discussions) or in the issues of each app. More about me, the workshop and Benny the German Shepherd: [About Sandra](ABOUT.md)
